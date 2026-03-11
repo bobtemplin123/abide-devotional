@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Abide — A Daily Devotional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;500&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --warm-white: #faf7f2;
+      --gold: #b8965a;
+      --gold-light: #d4b07a;
+      --olive: #6b7c5e;
+      --bark: #3d2f1e;
+      --shadow-ink: #1e1810;
+      --mist: #e8e0d4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--warm-white);
+      color: var(--bark);
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 120% 80% at 50% 110%, #c9a96e22 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 20% 20%, #6b7c5e18 0%, transparent 60%),
+        linear-gradient(170deg, #1e1810 0%, #2c2010 40%, #3d2f1e 100%);
+      z-index: 0;
+    }
+
+    /* Vine illustration (CSS) */
+    .vine-left, .vine-right {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 180px;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .vine-left { left: 0; }
+    .vine-right { right: 0; transform: scaleX(-1); }
+    .vine-left svg, .vine-right svg { width: 100%; height: 100%; }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.3s forwards;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4.5rem, 12vw, 9rem);
+      font-weight: 300;
+      line-height: 0.9;
+      color: var(--cream);
+      letter-spacing: -0.01em;
+      opacity: 0;
+      animation: fadeUp 1.1s ease 0.55s forwards;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-verse {
+      margin-top: 2.2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: #c9b99a;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeUp 1.1s ease 0.8s forwards;
+    }
+
+    .hero-verse cite {
+      display: block;
+      font-style: normal;
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      margin-top: 0.7rem;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1s ease 1.8s forwards;
+    }
+
+    .scroll-cue span {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 3rem 0;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      max-width: 200px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-light));
+    }
+    .section-divider::after {
+      background: linear-gradient(to left, transparent, var(--gold-light));
+    }
+
+    .divider-ornament {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--gold);
+      font-size: 1.4rem;
+    }
+
+    /* ── INTRO ── */
+    .intro {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+      text-align: center;
+    }
+
+    .intro h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      color: var(--shadow-ink);
+    }
+
+    .intro p {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #5a4a38;
+    }
+
+    /* ── DEVOTIONAL CARDS ── */
+    .devotionals {
+      padding: 2rem 1.5rem 6rem;
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5rem;
+    }
+
+    .devo-card {
+      display: grid;
+      grid-template-columns: 4px 1fr;
+      gap: 0 2.5rem;
+      align-items: start;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .devo-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .devo-stripe {
+      grid-row: 1 / 5;
+      background: linear-gradient(to bottom, var(--gold), var(--olive));
+      border-radius: 2px;
+      align-self: stretch;
+    }
+
+    .devo-day {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .devo-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--shadow-ink);
+      margin-bottom: 1.2rem;
+    }
+
+    .devo-verse-block {
+      background: linear-gradient(135deg, #f0e9db, #ebe1cf);
+      border-left: 3px solid var(--gold-light);
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1.5rem;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .devo-verse-block p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.75;
+      color: #3d2f1e;
+    }
+
+    .devo-verse-block cite {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-style: normal;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-top: 0.7rem;
+    }
+
+    .devo-body {
+      font-size: 1rem;
+      line-height: 1.95;
+      color: #4a3c2c;
+    }
+
+    .devo-body p + p {
+      margin-top: 1rem;
+    }
+
+    .devo-reflection {
+      margin-top: 1.5rem;
+      padding: 1rem 1.2rem;
+      border: 1px solid var(--mist);
+      border-radius: 4px;
+      background: var(--warm-white);
+    }
+
+    .devo-reflection h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: var(--olive);
+      margin-bottom: 0.6rem;
+    }
+
+    .devo-reflection p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: #5a4a38;
+      line-height: 1.7;
+    }
+
+    .devo-prayer {
+      margin-top: 1.3rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--olive);
+      line-height: 1.8;
+      padding-left: 1rem;
+      border-left: 2px solid var(--olive);
+    }
+
+    .devo-prayer::before {
+      content: 'A Prayer — ';
+      font-style: normal;
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      display: block;
+      margin-bottom: 0.4rem;
+      color: var(--olive);
+    }
+
+    /* ── CLOSING ── */
+    .closing {
+      background: linear-gradient(170deg, #1e1810, #2c2010);
+      color: var(--cream);
+      text-align: center;
+      padding: 6rem 2rem;
+    }
+
+    .closing h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+
+    .closing p {
+      max-width: 540px;
+      margin: 0 auto 2.5rem;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #c9b99a;
+    }
+
+    .closing-verse {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--gold-light);
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.75;
+    }
+
+    .closing-verse cite {
+      display: block;
+      font-style: normal;
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      margin-top: 0.8rem;
+    }
+
+    footer {
+      background: var(--shadow-ink);
+      color: #7a6a58;
+      text-align: center;
+      padding: 1.8rem 2rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50%       { opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      .vine-left, .vine-right { width: 80px; opacity: 0.4; }
+      .devotionals { gap: 3.5rem; }
+      .devo-card { gap: 0 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Vine SVGs (left) -->
+  <div class="vine-left">
+    <svg viewBox="0 0 180 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M90 900 Q60 750 100 600 Q140 450 80 300 Q40 200 90 0" stroke="#b8965a" stroke-width="1.5" stroke-opacity="0.35" fill="none"/>
+      <path d="M90 820 Q30 780 20 720" stroke="#b8965a" stroke-width="1" stroke-opacity="0.25" fill="none"/>
+      <path d="M85 650 Q120 620 140 560" stroke="#b8965a" stroke-width="1" stroke-opacity="0.25" fill="none"/>
+      <path d="M82 480 Q30 460 15 410" stroke="#b8965a" stroke-width="1" stroke-opacity="0.25" fill="none"/>
+      <path d="M88 310 Q130 290 145 240" stroke="#b8965a" stroke-width="1" stroke-opacity="0.25" fill="none"/>
+      <ellipse cx="22" cy="712" rx="14" ry="10" fill="#6b7c5e" fill-opacity="0.3" transform="rotate(-25 22 712)"/>
+      <ellipse cx="138" cy="555" rx="14" ry="10" fill="#6b7c5e" fill-opacity="0.3" transform="rotate(15 138 555)"/>
+      <ellipse cx="18" cy="403" rx="12" ry="9" fill="#6b7c5e" fill-opacity="0.3" transform="rotate(-30 18 403)"/>
+      <ellipse cx="143" cy="235" rx="13" ry="9" fill="#6b7c5e" fill-opacity="0.3" transform="rotate(20 143 235)"/>
+      <!-- grapes cluster -->
+      <circle cx="25" cy="725" r="5" fill="#b8965a" fill-opacity="0.2"/>
+      <circle cx="33" cy="730" r="4" fill="#b8965a" fill-opacity="0.2"/>
+      <circle cx="19" cy="731" r="4" fill="#b8965a" fill-opacity="0.2"/>
+    </svg>
+  </div>
+  <div class="vine-right">
+    <svg viewBox="0 0 180 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M90 900 Q60 750 100 600 Q140 450 80 300 Q40 200 90 0" stroke="#b8965a" stroke-width="1.5" stroke-opacity="0.35" fill="none"/>
+      <path d="M90 820 Q30 780 20 720" stroke="#b8965a" stroke-width="1" stroke-opacity="0.25" fill="none"/>
+      <path d="M85 650 Q120 620 140 560" stroke="#b8965a" stroke-width="1" stroke-opacity="0.25" fill="none"/>
+      <path d="M82 480 Q30 460 15 410" stroke="#b8965a" stroke-width="1" stroke-opacity="0.25" fill="none"/>
+      <path d="M88 310 Q130 290 145 240" stroke="#b8965a" stroke-width="1" stroke-opacity="0.25" fill="none"/>
+      <ellipse cx="22" cy="712" rx="14" ry="10" fill="#6b7c5e" fill-opacity="0.3" transform="rotate(-25 22 712)"/>
+      <ellipse cx="138" cy="555" rx="14" ry="10" fill="#6b7c5e" fill-opacity="0.3" transform="rotate(15 138 555)"/>
+      <ellipse cx="18" cy="403" rx="12" ry="9" fill="#6b7c5e" fill-opacity="0.3" transform="rotate(-30 18 403)"/>
+      <ellipse cx="143" cy="235" rx="13" ry="9" fill="#6b7c5e" fill-opacity="0.3" transform="rotate(20 143 235)"/>
+      <circle cx="25" cy="725" r="5" fill="#b8965a" fill-opacity="0.2"/>
+      <circle cx="33" cy="730" r="4" fill="#b8965a" fill-opacity="0.2"/>
+      <circle cx="19" cy="731" r="4" fill="#b8965a" fill-opacity="0.2"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <p class="eyebrow">A Five-Day Devotional</p>
+    <h1><em>Abide</em></h1>
+    <blockquote class="hero-verse">
+      "I am the vine; you are the branches.<br>
+      Whoever abides in me and I in him,<br>
+      he it is that bears much fruit."
+      <cite>John 15:5 · ESV</cite>
+    </blockquote>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Begin</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════ INTRO ═══════════ -->
+<section class="intro">
+  <div class="section-divider"><span class="divider-ornament">✦</span></div>
+  <h2>What Does It Mean to Abide?</h2>
+  <p>
+    To abide is not a passive resting. It is a continuous, deliberate dwelling — a choosing, again and again,
+    to remain in the presence and the Word of Jesus. Over five days, we'll explore what abiding looks like
+    in the soil of Scripture: how it shapes our prayers, our fruit, our joy, and our love.
+    Each day begins with God's Word and ends with a breath of prayer.
+  </p>
+</section>
+
+<!-- ═══════════ DEVOTIONALS ═══════════ -->
+<main class="devotionals">
+
+  <!-- DAY 1 -->
+  <article class="devo-card" data-scroll>
+    <div class="devo-stripe"></div>
+    <div>
+      <p class="devo-day">Day One</p>
+      <h2 class="devo-title">The Vine and the Branch</h2>
+      <div class="devo-verse-block">
+        <p>"Abide in me, and I in you. As the branch cannot bear fruit by itself, unless it abides in the vine, neither can you, unless you abide in me."</p>
+        <cite>John 15:4 · ESV</cite>
+      </div>
+      <div class="devo-body">
+        <p>
+          Jesus doesn't say the branch <em>should not</em> bear fruit apart from the vine — He says it <em>cannot</em>.
+          This is not merely advice; it is the nature of things. A branch severed from its source is already dying,
+          even if the leaves have not yet yellowed. Its beauty is borrowed time.
+        </p>
+        <p>
+          The same is true of us. We may perform acts that resemble love. We may sustain seasons of service
+          that look like faithfulness from the outside. But without deep, daily connection to Christ —
+          through His Word, through prayer, through surrender — we are producing from our own reserves,
+          and those reserves are finite.
+        </p>
+        <p>
+          Notice the reciprocity: "Abide in me, <em>and I in you.</em>" Abiding is not one-directional striving.
+          We draw near, and we find He has already made His home in us. The Spirit of the living God dwells
+          within the believer (1 Corinthians 6:19). Abiding is simply learning to live from that reality.
+        </p>
+      </div>
+      <div class="devo-reflection">
+        <h4>Reflect</h4>
+        <p>Where have you lately tried to bear fruit from your own strength? What would it look like to let go of that effort and return to the vine?</p>
+      </div>
+      <p class="devo-prayer">
+        Lord Jesus, I confess I often reach for productivity before I reach for You.
+        Teach me the difference between striving and abiding. Let every good thing I do today
+        flow from my connection to You — not from my own ambition. I want to be a branch, not a machine. Amen.
+      </p>
+    </div>
+  </article>
+
+  <!-- DAY 2 -->
+  <article class="devo-card" data-scroll>
+    <div class="devo-stripe"></div>
+    <div>
+      <p class="devo-day">Day Two</p>
+      <h2 class="devo-title">Let His Words Abide in You</h2>
+      <div class="devo-verse-block">
+        <p>"If you abide in me, and my words abide in you, ask whatever you wish, and it will be done for you."</p>
+        <cite>John 15:7 · ESV</cite>
+      </div>
+      <div class="devo-body">
+        <p>
+          The promise here is extraordinary — "ask whatever you wish." But the promise is not detached from its
+          condition: <em>His words must abide in us.</em> The two abiding — ours in Christ and His words in us —
+          are meant to be inseparable. Scripture is not a resource we consult. It is soil in which we root.
+        </p>
+        <p>
+          When God's Word genuinely takes up residence in us, it reshapes our desires. We don't bend Scripture
+          to our wishes; Scripture bends our wishes toward God's. This is the wonder of this promise:
+          as we are saturated in His words, our prayers increasingly align with His will — and those prayers
+          are answered (1 John 5:14).
+        </p>
+        <p>
+          Psalm 1 describes the one who delights in God's law and meditates on it day and night as a tree
+          planted by streams of water — the language of roots, of abiding, of fruitfulness. To hide His Word
+          in your heart (Psalm 119:11) is not a discipline for discipline's sake; it is the nourishment that
+          makes abiding possible.
+        </p>
+      </div>
+      <div class="devo-reflection">
+        <h4>Reflect</h4>
+        <p>Is there a verse or passage that has been living in you lately — one you return to often? How has it shaped your prayers or desires?</p>
+      </div>
+      <p class="devo-prayer">
+        Father, let Your Word be more to me than ink on a page.
+        Let it become the lens through which I see, the language through which I pray.
+        As I open Scripture today, soften my heart to receive it not as information, but as life. Amen.
+      </p>
+    </div>
+  </article>
+
+  <!-- DAY 3 -->
+  <article class="devo-card" data-scroll>
+    <div class="devo-stripe"></div>
+    <div>
+      <p class="devo-day">Day Three</p>
+      <h2 class="devo-title">Fruit That Lasts</h2>
+      <div class="devo-verse-block">
+        <p>"You did not choose me, but I chose you and appointed you that you should go and bear fruit and that your fruit should abide."</p>
+        <cite>John 15:16 · ESV</cite>
+      </div>
+      <div class="devo-body">
+        <p>
+          This verse silences the fear that we are grasping for a relationship with God uninvited. <em>You did not choose me.</em>
+          Before you ever sought Him, He sought you. Before your first prayer, He had already appointed you —
+          not merely to belong to Him, but to bear fruit that lasts beyond you.
+        </p>
+        <p>
+          The word "abide" appears here in an unexpected direction. It is not only we who abide in Christ;
+          it is the fruit itself that is meant to abide. Eternal fruit. Work that survives the fire of judgment
+          (1 Corinthians 3:13-14). Souls transformed. Love expressed. Truth spoken.
+          This is the weight of abiding — it is not quiet and private only; it bears outward fruit
+          that endures into eternity.
+        </p>
+        <p>
+          What is the "fruit" Jesus intends? The context of John 15 points to love — the love of disciples
+          for one another (v. 17), the love modeled by Christ who laid down His life (v. 13).
+          Lasting fruit is lasting love. And love, rooted in the Vine, does not wither.
+        </p>
+      </div>
+      <div class="devo-reflection">
+        <h4>Reflect</h4>
+        <p>Think of the eternal fruit you most long to bear. Is that longing rooted in your connection to Christ, or does it feel like pressure you carry alone?</p>
+      </div>
+      <p class="devo-prayer">
+        Jesus, thank You for choosing me before I chose You.
+        Let me rest in the security of that choosing. And let the fruit I bear today —
+        in patience, in kindness, in faithfulness — be fruit that lasts,
+        because it comes from You, not from me. Amen.
+      </p>
+    </div>
+  </article>
+
+  <!-- DAY 4 -->
+  <article class="devo-card" data-scroll>
+    <div class="devo-stripe"></div>
+    <div>
+      <p class="devo-day">Day Four</p>
+      <h2 class="devo-title">Abiding in His Love</h2>
+      <div class="devo-verse-block">
+        <p>"As the Father has loved me, so have I loved you. Abide in my love."</p>
+        <cite>John 15:9 · ESV</cite>
+      </div>
+      <div class="devo-body">
+        <p>
+          What does the Father's love for the Son look like? It is eternal — before the foundation of the world
+          (John 17:24). It is unconditional — not based on performance but on the intimacy of the Trinity itself.
+          It is a love that upholds, delights in, and is fully given to its object.
+          <em>So have I loved you.</em> That same love — cosmic, unearned, unbreakable — is the love
+          we are invited to abide in.
+        </p>
+        <p>
+          The command to "abide in my love" is immediately explained: "If you keep my commandments,
+          you will abide in my love" (v. 10). This is not earning love — Christ's love is already given.
+          Rather, obedience is the <em>posture</em> of abiding. When we walk in His ways, we stay near Him.
+          When we stray into disobedience, we walk ourselves into the cold and feel distant from the warmth
+          we were made for.
+        </p>
+        <p>
+          Romans 8:38-39 makes it clear: nothing can separate us from the love of God in Christ Jesus.
+          The love does not leave. But we can wander from awareness of it. Abiding in His love is returning,
+          again and again, to the warmth of what is already and always true.
+        </p>
+      </div>
+      <div class="devo-reflection">
+        <h4>Reflect</h4>
+        <p>Have you wandered from the felt sense of God's love recently? What brought you there, and what would it look like to return today?</p>
+      </div>
+      <p class="devo-prayer">
+        Lord, You have loved me with the same love with which the Father has loved You.
+        I can barely comprehend that. Help me to live inside of it — not just to believe it in theory,
+        but to rest in it, to be shaped by it, to overflow with it toward others. Amen.
+      </p>
+    </div>
+  </article>
+
+  <!-- DAY 5 -->
+  <article class="devo-card" data-scroll>
+    <div class="devo-stripe"></div>
+    <div>
+      <p class="devo-day">Day Five</p>
+      <h2 class="devo-title">That Your Joy May Be Full</h2>
+      <div class="devo-verse-block">
+        <p>"These things I have spoken to you, that my joy may be in you, and that your joy may be full."</p>
+        <cite>John 15:11 · ESV</cite>
+      </div>
+      <div class="devo-body">
+        <p>
+          We might expect the end of a passage about abiding, fruit-bearing, and obedience to land on
+          duty or faithfulness. Instead, it lands on <em>joy.</em> The whole teaching of the vine and the branches
+          was delivered, Jesus says, so that His joy might be in us and our joy might be <em>full.</em>
+        </p>
+        <p>
+          Not partial joy. Not situational contentment. Full joy. The kind that Nehemiah described when he said
+          "the joy of the Lord is your strength" (Nehemiah 8:10). The kind Paul wrote about from a prison cell —
+          "Rejoice in the Lord always; again I will say, rejoice" (Philippians 4:4). The kind that is not dependent
+          on circumstances because its source is not circumstances. It is Christ Himself.
+        </p>
+        <p>
+          Abiding does not primarily produce effort. It produces joy. When we are connected to the Vine — reading
+          His words, walking in His love, praying from His presence — a deep, settled delight begins to rise.
+          It is the joy of the known and the beloved. It is the fruit of the Spirit (Galatians 5:22).
+          It is what we were made for.
+        </p>
+      </div>
+      <div class="devo-reflection">
+        <h4>Reflect</h4>
+        <p>On a scale of empty to full, how would you describe your joy today? What aspect of abiding — Word, prayer, love, or obedience — might God be inviting you to return to?</p>
+      </div>
+      <p class="devo-prayer">
+        Jesus, You came that I might have life, and have it abundantly.
+        Not a burdensome, striving life — but a joyful, fruitful, full life rooted in You.
+        I don't want to settle for less. Lead me deeper into abiding. May Your joy be mine, and may it be full. Amen.
+      </p>
+    </div>
+  </article>
+
+</main>
+
+<!-- ═══════════ CLOSING ═══════════ -->
+<section class="closing">
+  <div class="section-divider" style="max-width:500px; margin: 0 auto 3rem;">
+    <span class="divider-ornament" style="color:var(--gold-light);">✦</span>
+  </div>
+  <h2>Keep Abiding</h2>
+  <p>
+    The vine does not stop nourishing the branch when the devotional ends.
+    Abiding is not a five-day practice — it is a lifelong posture. Return to these truths.
+    Return to His Word. Return to His presence. There is always more fruit ahead.
+  </p>
+  <blockquote class="closing-verse">
+    "He who dwells in the shelter of the Most High
+    will abide in the shadow of the Almighty."
+    <cite>Psalm 91:1 · ESV</cite>
+  </blockquote>
+</section>
+
+<footer>
+  <p>Abide · A Scripture-Based Devotional · All Scripture quotations from the ESV Bible</p>
+</footer>
+
+<script>
+  // Scroll-triggered fade-in for devotional cards
+  const cards = document.querySelectorAll('[data-scroll]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  cards.forEach(card => observer.observe(card));
+</script>
+</body>
+</html>
